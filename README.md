@@ -1,236 +1,137 @@
-\# Basic Logic Gates – Arty Z7-20
+# Basic Logic Gates | Arty Z7-20
 
+Implementation of fundamental combinational logic gates in **VHDL** using the **Digilent Arty Z7-20 FPGA development board**.
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-VHDL-blue?style=flat-square" />
+  <img src="https://img.shields.io/badge/Tool-Vivado-orange?style=flat-square" />
+  <img src="https://img.shields.io/badge/FPGA-XC7Z020-green?style=flat-square" />
+  <img src="https://img.shields.io/badge/Board-Arty%20Z7--20-lightgrey?style=flat-square" />
+</p>
 
-\## Project Overview
+---
 
+## Overview
 
+This project demonstrates four fundamental digital logic operations implemented as a combinational circuit:
 
-This project implements four basic logic gates using VHDL on the \*\*Digilent Arty Z7-20 FPGA development board\*\*.
+| Gate | Boolean expression | FPGA output |
+|:---:|:---:|:---:|
+| OR  | \(A + B\) | LED0 |
+| AND | \(A \cdot B\) | LED1 |
+| XOR | \(A \oplus B\) | LED2 |
+| NOT | \(\overline{A}\) | LED3 |
 
+Two onboard switches provide the input signals, and four LEDs display the corresponding outputs in real time.
 
+## Hardware & Tools
 
-The design demonstrates fundamental digital logic operations:
+| Component | Specification |
+|---|---|
+| Development board | Digilent Arty Z7-20 |
+| FPGA | Xilinx Zynq-7000 XC7Z020 |
+| HDL | VHDL |
+| Design tool | Xilinx Vivado |
+| Inputs | SW0, SW1 |
+| Outputs | LED0–LED3 |
+| I/O standard | LVCMOS33 |
 
-
-
-\- OR
-
-\- AND
-
-\- XOR
-
-\- NOT
-
-
-
-Two onboard switches are used as inputs, while four onboard LEDs display the outputs of the logic gates.
-
-
-
-\## Hardware
-
-
-
-\- \*\*FPGA Board:\*\* Digilent Arty Z7-20
-
-\- \*\*FPGA Device:\*\* Xilinx Zynq-7000 XC7Z020-1CLG400C
-
-\- \*\*Inputs:\*\* 2 onboard switches (SW0, SW1)
-
-\- \*\*Outputs:\*\* 4 onboard LEDs (LED0–LED3)
-
-
-
-\## Development Tools
-
-
-
-\- Xilinx Vivado Design Suite
-
-\- VHDL
-
-\- Git
-
-\- GitHub
-
-
-
-\## Logic Functions
-
-
-
-The design contains four combinational logic operations:
-
-
-
-| Output | Logic Function | Description |
-
-|---|---|---|
-
-| `or\_o` | A OR B | Logical OR |
-
-| `and\_o` | A AND B | Logical AND |
-
-| `xor\_o` | A XOR B | Exclusive OR |
-
-| `not\_o` | NOT A | Logical negation of input A |
-
-
-
-All outputs are described using concurrent signal assignments in VHDL.
-
-
-
-\## Pin Mapping
-
-
-
-The following table shows the FPGA pin assignments defined in the XDC constraints file.
-
-
-
-| Signal | FPGA Pin | Board Component |
-
-|---|---|---|
-
-| `a` | M20 | SW0 |
-
-| `b` | M19 | SW1 |
-
-| `or\_o` | R14 | LED0 |
-
-| `and\_o` | P14 | LED1 |
-
-| `xor\_o` | N16 | LED2 |
-
-| `not\_o` | M14 | LED3 |
-
-
-
-\*\*I/O Standard:\*\* LVCMOS33
-
-
-
-\## Truth Table
-
-
-
-The expected output values for all possible input combinations are shown below.
-
-
-
-| SW0 (A) | SW1 (B) | LED0 (OR) | LED1 (AND) | LED2 (XOR) | LED3 (NOT A) |
-
-|---:|---:|---:|---:|---:|---:|
-
-| 0 | 0 | 0 | 0 | 0 | 1 |
-
-| 0 | 1 | 1 | 0 | 1 | 1 |
-
-| 1 | 0 | 1 | 0 | 1 | 0 |
-
-| 1 | 1 | 1 | 1 | 0 | 0 |
-
-
-
-\## Project Structure
-
-
+## Architecture
 
 ```text
-
-Basic-Gates-Arty-Z7-20/
-
-│
-
-├── .gitignore
-
-├── README.md
-
-├── project\_1.xpr
-
-│
-
-└── project\_1.srcs/
-
-&#x20;   ├── constrs\_1/
-
-&#x20;   │   └── new/
-
-&#x20;   │       └── Arty\_Z7.xdc
-
-&#x20;   │
-
-&#x20;   └── sources\_1/
-
-&#x20;       └── new/
-
-&#x20;           └── Basic Gates.vhd
-
+          AR​​TY Z7-20
+       ┌─────────────────┐
+       │                 │
+ SW0 ──┤ A           OR  ├── LED0
+       │                 │
+ SW1 ──┤ B           AND ├── LED1
+       │                 │
+       │             XOR ├── LED2
+       │                 │
+       │           NOT A ├── LED3
+       │                 │
+       └─────────────────┘
 ```
 
+All logic functions are implemented using concurrent signal assignments, without clock signals or sequential processes.
 
+## Truth Table
 
-\## How to Run
+| SW0 (A) | SW1 (B) | OR | AND | XOR | NOT A |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 |
 
+## FPGA Pin Mapping
 
+The following constraints are defined in `Arty_Z7.xdc`.
 
-1\. Clone or download this repository.
+| Signal | FPGA Pin | Board I/O |
+|---|:---:|:---:|
+| `a` | M20 | SW0 |
+| `b` | M19 | SW1 |
+| `or_o` | R14 | LED0 |
+| `and_o` | P14 | LED1 |
+| `xor_o` | N16 | LED2 |
+| `not_o` | M14 | LED3 |
 
-2\. Open Xilinx Vivado Design Suite.
+## Project Structure
 
-3\. Open the project file `project\_1.xpr`.
+```text
+Basic-Gates-Arty-Z7-20/
+│
+├── project_1.xpr
+├── .gitignore
+├── README.md
+│
+└── project_1.srcs/
+    ├── constrs_1/
+    │   └── new/
+    │       └── Arty_Z7.xdc
+    │
+    └── sources_1/
+        └── new/
+            └── Basic Gates.vhd
+```
 
-4\. Verify the target FPGA device and XDC pin assignments.
+## Getting Started
 
-5\. Run \*\*Synthesis\*\*.
+1. Clone this repository:
 
-6\. Run \*\*Implementation\*\*.
+   ```bash
+   git clone https://github.com/raptor9923/Basic-Gates-Arty-Z7-20.git
+   ```
 
-7\. Generate the \*\*Bitstream\*\*.
+2. Open `project_1.xpr` in Xilinx Vivado.
 
-8\. Connect the Arty Z7-20 board to your computer using USB.
+3. Verify the selected FPGA device and pin constraints.
 
-9\. Open \*\*Hardware Manager\*\* and select \*\*Auto Connect\*\*.
+4. Run **Synthesis**.
 
-10\. Program the FPGA using the generated bitstream.
+5. Run **Implementation**.
 
-11\. Test the design using switches SW0 and SW1.
+6. Generate the **Bitstream**.
 
-12\. Observe the results on LEDs LED0–LED3.
+7. Connect the Arty Z7-20 board and open Vivado Hardware Manager.
 
+8. Select **Open Target → Auto Connect**.
 
+9. Program the FPGA with the generated bitstream.
 
-\## Expected Results
+10. Change SW0 and SW1 and observe the output LEDs.
 
+## Implementation Notes
 
+- The design is purely combinational.
+- No clock signal is required.
+- All outputs respond directly to changes in the input switches.
+- The NOT operation is applied only to input A.
 
-Changing the positions of SW0 and SW1 should immediately update the LED outputs according to the truth table.
+---
 
-
-
-The NOT output (`not\_o`) is the logical negation of input A only.
-
-
-
-\## Repository
-
-
-
-GitHub: https://github.com/raptor9923/Basic-Gates-Arty-Z7-20
-
-
-
-\---
-
-
-
-\*\*Project:\*\* Basic Logic Gates  
-
-\*\*Platform:\*\* Digilent Arty Z7-20  
-
-\*\*Language:\*\* VHDL  
-
-\*\*FPGA Family:\*\* Xilinx Zynq-7000
-
+<p align="center">
+  <b>Basic Logic Gates</b><br>
+  VHDL · FPGA · Digilent Arty Z7-20
+</p>
