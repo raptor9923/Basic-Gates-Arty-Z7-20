@@ -1,29 +1,29 @@
 # ⚡ Basic Logic Gates — Arty Z7-20
 
-\<p align="center">
-&#x20; \<b>Fundamental Digital Logic Implemented on FPGA\</b>
-&#x20; \<br>
-&#x20; A compact VHDL project demonstrating four basic combinational logic gates
-&#x20; on the Digilent Arty Z7-20 development board.
-\</p>
+<p align="center">
+  <strong>Fundamental Digital Logic Implemented on FPGA</strong>
+  <br>
+  A compact VHDL project demonstrating four basic combinational logic gates
+  on the Digilent Arty Z7-20 development board.
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/HDL-VHDL-blue?style=for-the-badge](https://img.shields.io/badge/HDL-VHDL-blue?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/FPGA-Xilinx%20Zynq--7000-orange?style=for-the-badge](https://img.shields.io/badge/FPGA-Xilinx%20Zynq--7000-orange?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/BOARD-Arty%20Z7--20-green?style=for-the-badge](https://img.shields.io/badge/BOARD-Arty%20Z7--20-green?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/TOOL-Vivado-red?style=for-the-badge](https://img.shields.io/badge/TOOL-Vivado-red?style=for-the-badge)" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/HDL-VHDL-blue?style=for-the-badge" alt="VHDL">
+  <img src="https://img.shields.io/badge/FPGA-Xilinx%20Zynq--7000-orange?style=for-the-badge" alt="Xilinx Zynq-7000">
+  <img src="https://img.shields.io/badge/BOARD-Arty%20Z7--20-green?style=for-the-badge" alt="Arty Z7-20">
+  <img src="https://img.shields.io/badge/TOOL-Vivado-red?style=for-the-badge" alt="Vivado">
+</p>
 
 ---
 
 ## ◈ Navigation
 
-[Overview](#-overview) ·
-[Architecture](#-logic-architecture) ·
-[Truth Table](#-truth-table) ·
-[Hardware](#-hardware-configuration) ·
-[Getting Started](#-getting-started) ·
-[Project Structure](#-project-structure)
+[Overview](#overview) ·
+[Architecture](#logic-architecture) ·
+[Truth Table](#truth-table) ·
+[Hardware](#hardware-configuration) ·
+[Getting Started](#getting-started) ·
+[Project Structure](#project-structure)
 
 ---
 
@@ -36,15 +36,15 @@ Two onboard switches provide binary input signals. Four LEDs display the results
 ### Implemented Logic Gates
 
 | Gate | Boolean Expression | Output |
-| :--: | :----------------: | :----: |
-|  OR  |      `A OR B`      |  LED0  |
-|  AND |      `A AND B`     |  LED1  |
-|  XOR |      `A XOR B`     |  LED2  |
-|  NOT |       `NOT A`      |  LED3  |
+| :--: | :--: | :--: |
+| OR | `A OR B` | LED0 |
+| AND | `A AND B` | LED1 |
+| XOR | `A XOR B` | LED2 |
+| NOT | `NOT A` | LED3 |
 
-\<p align="center">
-&#x20; \<b>2 Inputs → 4 Logic Functions → 4 LED Outputs\</b>
-\</p>
+<p align="center">
+  <strong>2 Inputs → 4 Logic Functions → 4 LED Outputs</strong>
+</p>
 
 ## ◈ Logic Architecture
 
@@ -89,34 +89,34 @@ No clock signal or sequential process is required.
 
 The following table presents all possible input combinations and expected output values.
 
-|  A  |  B  |  OR | AND | XOR | NOT A |
-| :-: | :-: | :-: | :-: | :-: | :---: |
-|  0  |  0  |  0  |  0  |  0  |   1   |
-|  0  |  1  |  1  |  0  |  1  |   1   |
-|  1  |  0  |  1  |  0  |  1  |   0   |
-|  1  |  1  |  1  |  1  |  0  |   0   |
+| A | B | OR | AND | XOR | NOT A |
+| :-: | :-: | :-: | :-: | :-: | :-: |
+| 0 | 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 |
 
 ## ◈ Hardware Configuration
 
-| Parameter                     | Specification       |
-| ----------------------------- | ------------------- |
-| Development Board             | Digilent Arty Z7-20 |
-| FPGA Device                   | XC7Z020-1CLG400C    |
-| FPGA Family                   | Xilinx Zynq-7000    |
-| Hardware Description Language | VHDL                |
-| Development Environment       | Xilinx Vivado       |
-| I/O Standard                  | LVCMOS33            |
+| Parameter | Specification |
+| --- | --- |
+| Development Board | Digilent Arty Z7-20 |
+| FPGA Device | XC7Z020-1CLG400C |
+| FPGA Family | Xilinx Zynq-7000 |
+| Hardware Description Language | VHDL |
+| Development Environment | Xilinx Vivado |
+| I/O Standard | LVCMOS33 |
 
 ### Pin Assignment
 
-| Signal  | FPGA Pin | Board Component |
-| ------- | :------: | --------------- |
-| `a`     |    M20   | SW0             |
-| `b`     |    M19   | SW1             |
-| `or_o`  |    R14   | LED0            |
-| `and_o` |    P14   | LED1            |
-| `xor_o` |    N16   | LED2            |
-| `not_o` |    M14   | LED3            |
+| Signal | FPGA Pin | Board Component |
+| --- | :---: | --- |
+| `a` | M20 | SW0 |
+| `b` | M19 | SW1 |
+| `or_o` | R14 | LED0 |
+| `and_o` | P14 | LED1 |
+| `xor_o` | N16 | LED2 |
+| `not_o` | M14 | LED3 |
 
 All pin assignments are defined in `Arty_Z7.xdc`.
 
@@ -192,4 +192,8 @@ Basic-Gates-Arty-Z7-20/
 
 ---
 
-\<p align="center">   \<b>Built with VHDL · Tested on Digilent Arty Z7-20\</b>   \<br>   \<sub>FPGA · Digital Logic · Hardware Design\</sub> \</p>
+<p align="center">
+  <strong>Built with VHDL · Tested on Digilent Arty Z7-20</strong>
+  <br>
+  <sub>FPGA · Digital Logic · Hardware Design</sub>
+</p>
